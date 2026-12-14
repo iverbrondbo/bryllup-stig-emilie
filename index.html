@@ -166,11 +166,12 @@
         <h3>Birkebeineren hotell</h3>
         <p>Vi har fått et tilbud til gjestene våre hos Birkebeineren hotell, med egen rabattkode. Hotellet ligger i gangavstand fra Telemarkstunet.</p>
         <p>Rabattkoden og hvordan <span data-dere="dere">du</span> bestiller, legger vi ut her snart.</p>
+        <a class="btn btn--secondary" href="https://birkebeineren.no/" target="_blank" rel="noopener">Se hotellet</a>
       </article>
       <article class="info reveal">
         <p class="eyebrow">Antrekk</p>
         <h3>Dresscode</h3>
-        <p>Pent og sommerlig.</p>
+        <p>Gjerne pent, men det viktigste er at <span data-dere="dere er komfortable">du er komfortabel</span>.</p>
       </article>
       <article class="info reveal">
         <p class="eyebrow">Gaver</p>
@@ -193,6 +194,7 @@
     <div class="rsvp reveal">
       <h2 class="heading heading--card"><span class="script heading__script" data-dere="Kommer dere?">Kommer du?</span><span class="heading__caps">Gi oss beskjed</span></h2>
       <p class="note">Svar innen 1. mars 2027</p>
+      <p class="note note--en">Det holder at én svarer for alle som står på invitasjonen.</p>
 
       <form name="rsvp" method="POST" action="/takk.html" data-netlify="true" netlify-honeypot="bot-field" id="rsvp-form" novalidate>
         <input type="hidden" name="form-name" value="rsvp">
@@ -214,7 +216,7 @@
           <legend class="label">Kommer du?<span class="paakrevd" aria-hidden="true">*</span></legend>
           <div class="choice">
             <label class="choice__opt"><input type="radio" name="kommer" value="Ja" required><span class="btn btn--secondary">Jeg kommer</span></label>
-            <label class="choice__opt"><input type="radio" name="kommer" value="Nei"><span class="btn btn--ghost">Jeg kommer ikke</span></label>
+            <label class="choice__opt"><input type="radio" name="kommer" value="Nei"><span class="btn btn--ghost">Beklager, jeg kan ikke</span></label>
           </div>
           <span class="error" hidden>Velg ett av svarene.</span>
         </fieldset>
