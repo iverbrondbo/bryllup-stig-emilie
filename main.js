@@ -291,7 +291,7 @@ form.addEventListener('submit', async (e) => {
       rader.push(['Svar', yes ? 'Kommer' : 'Kommer ikke']);
       if (yes && !gjester.length) rader.push(['Antall gjester', form.antall.value]);
     }
-    if (yes && form.allergier.value.trim()) rader.push(['Allergier/matpreferanser', form.allergier.value.trim()]);
+    if (yes && form.allergier.value.trim()) rader.push(['Allergier eller andre hensyn', form.allergier.value.trim()]);
     if (yes && form.sang.value.trim()) rader.push(['Sangønske', form.sang.value.trim()]);
     if (form.hilsen.value.trim()) rader.push(['Hilsen/beskjed', form.hilsen.value.trim()]);
 

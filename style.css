@@ -114,6 +114,8 @@ a { color: var(--wine); }
 /* ---------- Praktisk info ---------- */
 .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-4); margin-top: var(--space-5); }
 .info { position: relative; background: var(--raised); border-top: 10px solid var(--leaf); border-radius: var(--radius-paper); box-shadow: var(--shadow-paper); padding: var(--space-4) var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+.info-stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.info-stack .info { flex: 1; }
 .info .eyebrow { color: var(--leaf); }
 .info h3 { font: 600 20px/28px var(--font-caps); letter-spacing: .14em; text-transform: uppercase; color: var(--brown); }
 .info .btn { align-self: flex-start; margin-top: var(--space-2); }
@@ -294,7 +296,7 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
   .collage .card, .collage .polaroid { width: min(280px, 80vw); }
   .collage > :nth-child(2) { margin-top: -28px; }
   .collage > :nth-child(3) { margin-top: -20px; }
-  .info-grid { gap: var(--space-3); }
+  .info-grid, .info-stack { gap: var(--space-3); }
   .rsvp { border-left-width: 8px; }
   .choice { flex-direction: column; align-items: stretch; }
   .choice__opt .btn { width: 100%; }
