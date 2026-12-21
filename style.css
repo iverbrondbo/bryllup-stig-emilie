@@ -680,3 +680,9 @@ html { scrollbar-gutter: stable; }
 /* Den burgunder blomsten flyttes ned i det tomme feltet mellom «Kommer du?»-kortet og polaroiden */
 .k-blomst { left: calc(242 * var(--u)); top: calc(735 * var(--u)); -webkit-mask-image: linear-gradient(#000 76%, transparent 96%); mask-image: linear-gradient(#000 76%, transparent 96%); }
 .note:has(+ .note--en) { margin-bottom: var(--space-1); }
+
+/* Flytende pil nederst på skjermen når pila i kollasjen er under kanten (f.eks. i Messenger) */
+.pil-flyt { position: fixed; z-index: 20; left: calc(50% - 26px); bottom: calc(20px + env(safe-area-inset-bottom)); width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--calla); color: var(--on-dark); box-shadow: var(--shadow-paper); text-decoration: none; opacity: 0; pointer-events: none; transition: opacity 250ms ease-out; }
+.pil-flyt.is-synlig { opacity: 1; pointer-events: auto; animation: pilVipp 2s ease-in-out infinite; }
+.pil-flyt .k-pil__tegn { width: 13px; height: 13px; }
+@media (prefers-reduced-motion: reduce) { .pil-flyt.is-synlig { animation: none; } }

@@ -313,3 +313,26 @@ form.addEventListener('submit', async (e) => {
     btn.textContent = 'Svar på invitasjon';
   }
 });
+
+// ---------- Pila: flytende nederst på skjermen når den egentlige pila er under kanten ----------
+// I innebygde nettlesere (Messenger, Instagram) er skjermen lav, så pila i kollasjen havner under kanten
+const pil = document.querySelector('.k-pil');
+if (pil) {
+  const flyt = pil.cloneNode(true);
+  flyt.classList.remove('k');
+  flyt.classList.add('pil-flyt');
+  flyt.tabIndex = -1;
+  flyt.setAttribute('aria-hidden', 'true');
+  document.body.append(flyt);
+  const oppdaterPil = () => {
+    const under = pil.getBoundingClientRect().top > window.innerHeight - 20;
+    const vis = root.classList.contains('is-open') && under && window.scrollY < window.innerHeight;
+    flyt.classList.toggle('is-synlig', vis);
+  };
+  window.addEventListener('scroll', oppdaterPil, { passive: true });
+  window.addEventListener('resize', oppdaterPil);
+  // Vis den når kortene har glidd ut av konvolutten
+  new MutationObserver(() => setTimeout(oppdaterPil, reduce ? 0 : 2600))
+    .observe(root, { attributes: true, attributeFilter: ['class'] });
+  oppdaterPil();
+}
