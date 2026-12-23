@@ -97,9 +97,10 @@ const recheck = new MutationObserver(() => {
 recheck.observe(root, { attributes: true, attributeFilter: ['class'] });
 
 // ---------- Personlig invitasjon: ?navn=Kari%20og%20Ola i lenken ----------
-// «&» i lenken deler den opp i flere innstillinger, så alt etter «navn=» settes sammen igjen
+// «&» i navnet («Kari & Ola») skal være med, men ikke innstillinger som andre legger til bak
+// navnet: Messenger og Facebook henger på «&fbclid=…» når lenken åpnes derfra
 const navnRaa = (() => {
-  const m = location.search.match(/[?&]navn=(.*)$/);
+  const m = location.search.match(/[?&]navn=(.*?)(?=&[\w.-]+=|$)/);
   if (!m) return '';
   try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch { return m[1]; }
 })();
